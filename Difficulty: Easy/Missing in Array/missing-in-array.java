@@ -1,9 +1,12 @@
 class Solution {
     int missingNum(int arr[]) {
-       Arrays.sort(arr);
+       long n= arr.length+1;
+       int sum=0;
        for(int i=0;i<arr.length;i++){
-           if(arr[i]!=i+1) return i+1;
+           sum+=arr[i];
        }
-       return arr.length+1;
+       long expected=n*(n+1)/2;
+       return (int) (expected-sum);
+       
     }
 }
